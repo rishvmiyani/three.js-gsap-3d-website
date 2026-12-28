@@ -6,6 +6,7 @@
 
 An interactive **3D product showcase & e-commerce experience** built with **React**, **TypeScript**, **Three.js / WebGL**, and **Vite** — crafted end-to-end by **Rishv Miyani**.
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://three-js-gsap-3d-website.vercel.app/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
@@ -14,7 +15,7 @@ An interactive **3D product showcase & e-commerce experience** built with **Reac
 
 <br/>
 
-[✨ Highlights](#-highlights) · [🍹 Flavors](#-the-flavor-lineup) · [🚀 Quick Start](#-quick-start) · [🏗️ Architecture](#️-project-architecture) · [🛠️ Scripts](#️-available-scripts) · [👤 Author](#-author)
+[🌐 Live Demo](https://three-js-gsap-3d-website.vercel.app/) · [✨ Highlights](#-highlights) · [🍹 Flavors](#-the-flavor-lineup) · [🚀 Quick Start](#-quick-start) · [🏗️ Architecture](#️-project-architecture) · [🛠️ Scripts](#️-available-scripts) · [👤 Author](#-author)
 
 </div>
 
