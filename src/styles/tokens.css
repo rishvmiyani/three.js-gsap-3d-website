@@ -1,0 +1,339 @@
+/*
+ * SEMANTIC TOKENS — the only layer components read.
+ * Values reference primitives.css. Flavor tokens switch through [data-flavor]
+ * on <html>; registered as colors so backgrounds and states cross-fade.
+ */
+@import './primitives.css';
+@import './flavor-tokens.css';
+
+@property --color-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1f9beb;
+}
+@property --color-accent-deep {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b2c4a;
+}
+@property --color-accent-next {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f29a1d;
+}
+
+:root {
+  /* Surfaces */
+  --color-surface-base: var(--color-black);
+  --color-surface-muted: var(--color-ice-200);
+  --color-surface-raised: var(--color-white-a04);
+  --color-surface-overlay: var(--color-black-a40);
+  --color-floor-high: var(--color-grey-400);
+  --color-floor-mid: var(--color-grey-500);
+  --color-floor-low: var(--color-grey-800);
+
+  /* Text */
+  --color-text-primary: var(--color-white);
+  --color-text-muted: var(--color-white-a60);
+  --color-text-faint: var(--color-white-a30);
+  --color-text-inverse: var(--color-black);
+  --color-text-error: var(--color-red-400);
+  --color-text-success: var(--color-green-400);
+
+  /* Lines */
+  --color-line: var(--color-white-a50); /* control boundaries: ≥3:1 on black (1.4.11) */
+  --color-line-decor: var(--color-white-a20); /* purely decorative rules */
+  --color-line-subtle: var(--color-white-a12);
+  --color-line-strong: var(--color-white-a60);
+  --color-focus-ring: var(--color-white);
+
+  /* Actions */
+  --color-action-primary: var(--color-white);
+  --color-action-primary-text: var(--color-black);
+  --color-action-ghost-hover: var(--color-white-a08);
+
+  /* Flavor accents: one token per flavor, generated into flavor-tokens.css
+     from src/data/grizzly.json. Defaults to the first flavor. */
+  --color-accent: var(--color-flavor-blue);
+  --color-accent-deep: var(--color-flavor-blue-deep);
+  --color-accent-next: var(--color-flavor-amber);
+
+  /* Zamzam chapter: gold (the chapter's accent, its calligraphy and the rosette). */
+  --color-zamzam-gold: #d9b36c;
+  --color-zamzam-gold-light: #f6e3b4;
+  --color-zamzam-gold-deep: #a97c3a;
+
+  /* Plain pages (pages.css): night studio, lit from above. */
+  /* Mashrabiya tile: an eight-point star (two interlaced squares) joined to its neighbours, in dawn gold. */
+  --image-mashrabiya: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23d9b36c' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h10M62 36h10M36 0v10M36 62v10'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Fruit illustration colours */
+  --color-fruit-leaf: var(--color-leaf-500);
+  --color-fruit-rind: var(--color-rind-600);
+  --color-fruit-seed: var(--color-seed-900);
+  --color-fruit-seed-light: var(--color-seed-100);
+  --color-fruit-kiwi: var(--color-kiwi-400);
+  --color-fruit-kiwi-core: var(--color-kiwi-100);
+  --color-fruit-kiwi-skin: var(--color-kiwi-skin-700);
+  --color-fruit-ice: var(--color-ice-white-a35);
+  --color-fruit-ice-edge: var(--color-ice-white-a60);
+  --color-vignette: var(--color-black-a70);
+
+  /* Brushed silver: the wordmark metal (long highlights across fine horizontal grain) */
+  --gradient-brushed-silver: linear-gradient(105deg, var(--color-silver-500) 0%, var(--color-silver-100) 22%, var(--color-silver-300) 40%, var(--color-silver-100) 58%, var(--color-silver-500) 78%, var(--color-silver-300) 100%);
+  --texture-brushed: repeating-linear-gradient(0deg, var(--color-black-a10) 0 1px, transparent 1px 3px);
+  --blur-forming: 0.9rem;
+  --drift-distance: 2.5vw;
+
+  /* Quiet chapter (Zamzam and halal): slow, single strokes */
+  --motion-draw: 2.6s;
+  --stagger-draw: 0.8s;
+  --size-seal: min(34vh, 21.5rem);
+  --stroke-seal: 0.5;
+  --size-fact: 17rem;
+  --size-seal-latin: 4.2px; /* in seal viewBox units */
+  --letter-spacing-label: 0.3em;
+
+  /* Typography */
+  --font-family-body: var(--font-geist);
+  --font-family-mono: var(--font-geist-mono);
+  --font-family-display: var(--font-franklin);
+  --font-weight-body: 300;
+  --font-weight-medium: 400;
+  --font-weight-display: 900;
+  /* (was 0.6667rem ≈ 10.7px: checkout field labels and pack sizes read too small; 11.5px is the floor for labels) */
+  --font-size-xs: 0.72rem;
+  --font-size-sm: var(--size-075);
+  --font-size-md: var(--size-0875);
+  --font-size-lg: var(--size-1);
+  --font-size-xl: var(--size-1125);
+  --font-size-2xl: var(--size-125);
+  --font-size-question: var(--size-15);
+  --font-size-menu: var(--size-225);
+  /* phones: every item on one line and the whole menu in one screen (36px wrapped and scrolled at 390px) */
+  --font-size-3xl: var(--size-3);
+  --font-size-compact-display: var(--size-6); /* giant titles on short laptop screens */
+  --font-size-giant: clamp(var(--size-3), 11.5vw, 15rem);
+  --line-height-body: 1.5;
+  --line-height-display: 0.82;
+  --letter-spacing-wide: 0.9em;
+  --letter-spacing-display: -0.01em;
+  --space-italic-lead: 0.06em;      /* room before an italic display word */
+  --space-italic-overhang: 0.14em;  /* room for an italic display word's last-letter overhang */
+
+  /* Spacing */
+  --space-3xs: var(--spacing-025);
+  --space-2xs: var(--spacing-05);
+  --space-xs: var(--spacing-075);
+  --space-sm: var(--spacing-1);
+  --space-md: var(--spacing-125);
+  --space-lg: var(--spacing-15);
+  --space-xl: var(--spacing-2);
+  --space-2xl: var(--spacing-3);
+  --space-3xl: var(--spacing-4);
+  --space-4xl: var(--spacing-6);
+  --space-5xl: var(--spacing-8);
+  --space-6xl: var(--spacing-10);
+
+  /* Layout */
+  --layout-frame-inset: 5.5rem;   /* corner brackets ≈ 80px from the edge at 1920 */
+  --layout-gutter: 4.75rem;       /* header content ≈ 76px from the edge */
+  --layout-text-inset: 12.25rem;  /* section copy ≈ 196px from the edge */
+  --layout-copy-max: min(26rem, 24vw); /* clear of the can in the close-up chapters */
+  --layout-faq-max: 48rem;
+  --layout-form-max: 35rem;
+  --layout-header-height: 9.5rem;
+  --size-pdp-stage-min: 17rem;   /* phone product stage: shortest and tallest the can window may be */
+  --size-pdp-stage-max: 30rem;
+  --size-logo-phone: 6.5rem;
+  --layout-header-phone: 5rem;   /* header bar height on phones and tablets: the product stage starts below it */
+  --control-size: max(44px, 2.75rem); /* ≥44px touch target at every root size */
+  --control-size-icon: 3.875rem;  /* benefit icon buttons */
+
+  /* Radius / shadow */
+  --radius-xs: var(--radius-025);
+  --radius-sm: var(--radius-05);
+  --radius-md: var(--radius-1);
+  --radius-round: 999px;
+  /* no glows: light belongs to the 3D scene, and a blurred shadow over the canvas is repainted every frame */
+  --shadow-glow: none;
+  --shadow-ring: var(--shadow-ring-white);
+  --shadow-accent-glow: 0 0 0 var(--border-hairline) var(--color-accent);
+
+  /* Motion */
+  --motion-instant: var(--duration-200);
+  --motion-fast: var(--duration-400);
+  --motion-slow: var(--duration-800);
+  --motion-scene: var(--duration-1200);
+  --ease-out: var(--ease-out-expo);
+  --ease-in-out: var(--ease-in-out-quart);
+
+  /* Hairlines, dots, focus */
+  --border-hairline: 1px;
+  --size-dot: 2px;
+  --size-bar: 2px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --focus-ring-offset-raised: 4px;
+
+  /* Line heights */
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-tag: 1.6;
+
+  /* Interaction states */
+  --opacity-hover: 0.72;
+  --opacity-pressed: 0.5;
+  --opacity-scrim: 0.94;
+  --opacity-dimmed: 0.45;
+  --opacity-disabled: 0.6;
+  --opacity-faint: 0.25;
+  --scale-pressed: 0.96;
+  --scale-hover: 1.25;
+  --scale-shrink: 0.85;
+
+  /* Effects */
+  --blur-glow: 64px;
+
+  /* Motion choreography */
+  --stagger-char: 22ms;
+  --delay-reveal-body: 160ms;
+  --delay-finale-cta: 600ms; /* as the cans land */
+  --delay-reveal-line: 120ms;
+  --motion-bars: 900ms;
+  --motion-cloud: 22s;
+  --reveal-distance: 105%;
+
+  /* Component geometry (measured from the reference at 1920×920) */
+  --size-logo: 9.5rem;
+  --size-benefit-icon: 1.75rem;
+  --size-field: 4rem;
+  --layout-loader-word-max: 64rem;   /* loader wordmark width cap */
+  --layout-arrow-offset: 11rem;      /* hero arrows from the centre line, either side of the centre can (as in the reference) */
+  --layout-header-scrim: 8.5rem;     /* dark fade behind the header over close-up chapters */
+  --layout-arrow-top: 47%;           /* hero arrows at the centre can's mid-height */
+  --layout-slider-width: 37.5rem;
+  --layout-letters-inset: 8.2rem;
+  --layout-footer-max: 50rem;
+  --layout-intro-max: 30rem;
+  --layout-faq-lead: 45svh;          /* FAQ title sits under the rising lineup, the first question still on screen */
+  --cta-fade-rate: 36;               /* finale call to action gone about a third into the next segment */
+  --hero-fade-rate: 30;              /* hero HUD gone a quarter into the first segment, before it reaches the cans */
+
+  /* Backdrop composition (viewport-relative by design) */
+  --backdrop-glow-width: 22vw;
+  --backdrop-glow-height: 30vh;
+  --backdrop-glow-bottom: -16vh;
+  --backdrop-glow-a-left: 33vw;
+  --backdrop-glow-b-left: 47vw;
+  --backdrop-glow-a-opacity: 0.42;
+  --backdrop-glow-b-opacity: 0.32;
+  --backdrop-cloud-size: 55vw;
+  --backdrop-cloud-opacity: 0.8;
+  --backdrop-cloud-drift-x: 6vw;
+  --backdrop-cloud-drift-y: 4vh;
+  --backdrop-cloud-drift-scale: 1.18;
+
+  /* Layers */
+  --z-backdrop: 0;
+  --z-backdrop-text: 1;
+  --z-canvas: 2;
+  --z-content: 3;
+  --z-chrome: 10;
+  --z-notice: 15;
+  --z-overlay: 20;
+  --z-loader: 30;
+
+  transition:
+    --color-accent var(--motion-slow) var(--ease-out),
+    --color-accent-deep var(--motion-slow) var(--ease-out),
+    --color-accent-next var(--motion-slow) var(--ease-out);
+}
+
+/* Touch screens: these colours reach every element, so each step of the fade restyles the whole page. Five steps look
+   the same behind the turning can and leave a phone's frames to the 3D. */
+@media (pointer: coarse) {
+  :root {
+    transition-timing-function: steps(5, end);
+  }
+}
+
+/*
+ * LEGACY ALIASES — consumed only by commerce.css (shop, product page, cart),
+ * which is rebuilt in Phase 2. Do not use in new components.
+ */
+:root {
+  --color-canvas: var(--color-surface-base);
+  --color-text-secondary: var(--color-white-a72);
+  --color-border: var(--color-line);
+  --color-border-subtle: var(--color-line-subtle);
+  --color-border-focus: var(--color-focus-ring);
+  --color-success: var(--color-text-success);
+  --color-error: var(--color-text-error);
+  --color-scheme-1--taste-primary: var(--color-accent-deep);
+  --color-scheme-1--taste-secondary: var(--color-accent);
+  --font-display: var(--font-family-display);
+  --font-body: var(--font-family-body);
+  --font-mono: var(--font-family-mono);
+  --space-4: var(--spacing-025);
+  --space-8: var(--spacing-05);
+  --space-12: var(--spacing-075);
+  --space-16: var(--spacing-1);
+  --space-24: var(--spacing-15);
+  --space-32: var(--spacing-2);
+  --space-48: var(--spacing-3);
+  --space-64: var(--spacing-4);
+  --page-padding-desktop: 4%;
+  --page-padding-mobile: 1rem;
+  --container-max-width: 120rem;
+  --nav-height-desktop: 5rem;
+  --nav-height-mobile: 4rem;
+  --motion-standard: var(--duration-400);
+}
+
+:root {
+  /* Commerce geometry */
+  --layout-drawer-width: 30rem;
+  --layout-panel-left: 54%;
+  --layout-panel-max: 34rem;
+  --layout-page-top: 11rem;
+  --size-thumb: 3.375rem;
+  --size-related-thumb: 7.5rem;
+  --size-meter: 0.25rem;
+  --color-scrim: var(--color-black-a70);
+  --color-surface-panel: var(--color-grey-900);
+}
+:root {
+  --stroke-icon: 1.4;
+  --stroke-icon-thin: 1.2;
+  --size-label-column: 7rem;
+  --tilt-hover: -4deg;
+  --underline-offset: 0.3em;
+}
+:root { --layout-faq-lead-compact: 42svh; }
+
+:root {
+  /* Shop extras */
+  --size-can-top: 3.5rem;
+  --size-can-top-small: 1.75rem;
+  --spec-leader: 4.5rem; /* spec callout leader line, label to can */
+  --spec-dot: 0.4rem;
+
+  /* Panels over the scene (glass.css): solid dark metal. (Frosted glass blurred the live canvas again on every frame:
+     it was the main cause of dropped frames while scrolling.) */
+  --glass-fill: var(--color-surface-panel);
+  --glass-edge: var(--color-white-a12);
+  --glass-sheen: linear-gradient(180deg, var(--color-white-a04), transparent 40%);
+  --glass-highlight: inset 0 var(--border-hairline) 0 var(--color-white-a20);
+  --glass-highlight-side: inset var(--border-hairline) 0 0 var(--color-white-a12);
+  --glass-shadow: 0 1.5rem 3.75rem -1.25rem var(--color-black-a70);
+  --motion-glass: 520ms;
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1); /* the pack carton seen from above at an angle */
+
+  /* Pointer layer, benefit hexagon, notices (Stage 5) */
+  --size-cursor: 2.25rem;
+  --size-cursor-hover: 3.5rem;
+  --size-hex-emblem: 4.5rem;
+  --layout-notice-max: 30rem;
+}
+:root { --opacity-watermark: 0.32; }

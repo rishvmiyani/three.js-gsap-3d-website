@@ -1,0 +1,620 @@
+/* ============================================================
+   CHROME — header, scroll progress, menu panel, frame marks.
+   Semantic tokens only.
+   ============================================================ */
+
+.webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-canvas);
+  touch-action: pan-y;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-chrome);
+  pointer-events: none;
+}
+
+/* Scrim: the close-up chapters run the can under the header, so the bar gets a dark fade to stay legible. */
+body[data-scene] .site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--layout-header-scrim);
+  /* Solid through the logo band, then a long fade, so no label text reads behind the wordmark. */
+  background: linear-gradient(to bottom, var(--color-surface-base) 0%, var(--color-surface-base) 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--motion-standard) var(--ease-out);
+  pointer-events: none;
+}
+
+body[data-scene='flavor'] .site-header::before,
+body[data-scene='benefit'] .site-header::before,
+body[data-scene='argument'] .site-header::before,
+body[data-scene='lineup'] .site-header::before,
+body[data-scene='faq'] .site-header::before,
+body[data-scene='newsletter'] .site-header::before {
+  opacity: var(--opacity-scrim);
+}
+
+/* Product and shop pages scroll copy under the header: same scrim, always on. */
+body:has(main.page) .site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--layout-header-height);
+  background: linear-gradient(to bottom, var(--color-surface-base) 0%, var(--color-surface-base) 62%, transparent 100%);
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* the bar is half as tall here: the full fade dimmed the page titles under it */
+@media (max-width: 1023px) {
+  body:has(main.page) .site-header::before {
+    height: calc(var(--layout-header-phone) + var(--space-md));
+  }
+}
+
+.site-header__bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: var(--space-2xl) var(--layout-gutter) 0;
+}
+
+.site-header__bar > * {
+  pointer-events: auto;
+}
+
+.site-header__actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+/* Progress hairline with glowing head */
+.scroll-progress {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--layout-gutter);
+  right: var(--layout-gutter);
+  height: var(--space-3xs);
+  --progress: var(--scroll-progress, 0);
+}
+
+.scroll-progress::before,
+.scroll-progress::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: var(--radius-round);
+  background: var(--color-text-muted);
+  transform: translateY(-50%);
+}
+
+.scroll-progress::before {
+  left: 0;
+}
+
+.scroll-progress::after {
+  right: 0;
+}
+
+.scroll-progress__track,
+.scroll-progress__fill {
+  position: absolute;
+  top: 50%;
+  left: var(--space-lg);
+  right: var(--space-lg);
+  height: var(--border-hairline);
+  transform: translateY(-50%);
+}
+
+.scroll-progress__track {
+  background: var(--color-line-subtle);
+}
+
+/* The fill is the track's full length slid in from the left (a transform, so a scroll frame never re-lays out the
+   header or repaints); the clip hides what is still off the track but keeps the glow above and below. */
+.scroll-progress__fill {
+  transform: translateY(-50%) translateX(min(0px, calc((var(--progress) - 1) * 100% + var(--space-xl))));
+  background: linear-gradient(90deg, var(--color-white-a45), var(--color-text-primary));
+  box-shadow: var(--shadow-glow);
+  clip-path: inset(-1rem 0 -1rem calc((1 - var(--progress)) * 100% - var(--space-xl)));
+  will-change: transform;
+}
+
+/* Sound toggle */
+.sound-toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+  padding: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-body);
+  letter-spacing: 0;
+  color: var(--color-text-primary);
+  transition: opacity var(--motion-instant) var(--ease-out);
+}
+
+.sound-toggle:hover {
+  opacity: var(--opacity-hover);
+}
+
+.sound-toggle:active {
+  opacity: var(--opacity-pressed);
+}
+
+.sound-toggle__bars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-dot);
+  height: var(--space-xs);
+}
+
+.sound-toggle__bars i {
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: var(--radius-round);
+  background: currentColor;
+  transition: height var(--motion-instant) var(--ease-out);
+}
+
+.sound-toggle.is-on .sound-toggle__bars i {
+  animation: sound-bar var(--motion-bars) var(--ease-in-out) infinite alternate;
+}
+
+.sound-toggle.is-on .sound-toggle__bars i:nth-child(2) { animation-delay: calc(var(--motion-bars) * -0.33); }
+.sound-toggle.is-on .sound-toggle__bars i:nth-child(3) { animation-delay: calc(var(--motion-bars) * -0.66); }
+.sound-toggle.is-on .sound-toggle__bars i:nth-child(4) { animation-delay: calc(var(--motion-bars) * -0.16); }
+
+@keyframes sound-bar {
+  from { height: var(--size-bar); }
+  to { height: var(--space-xs); }
+}
+
+/* Logo */
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  padding: var(--space-2xs);
+  transition: opacity var(--motion-instant) var(--ease-out);
+}
+
+.site-logo img {
+  width: var(--size-logo);
+  height: auto;
+}
+
+.site-logo:hover {
+  opacity: var(--opacity-hover);
+}
+
+/* MENU */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-body);
+  color: var(--color-text-primary);
+}
+
+.menu-toggle__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.menu-toggle__icon path {
+  transform-origin: 10px 10px;
+  transition: transform var(--motion-fast) var(--ease-out), opacity var(--motion-fast) var(--ease-out);
+}
+
+/* the outer lines close up a little under the pointer, and cross while the menu is open */
+@media (hover: hover) {
+  .menu-toggle:hover .menu-toggle__icon path:first-child { transform: translateY(1px); }
+  .menu-toggle:hover .menu-toggle__icon path:last-child { transform: translateY(-1px); }
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon path:first-child { transform: rotate(45deg) translateY(5px); }
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon path:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon path:last-child { transform: rotate(-45deg) translateY(-5px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle__icon path { transition: none; }
+}
+
+.menu-toggle:active {
+  opacity: var(--opacity-pressed);
+}
+
+/* Primary button (white, 7px radius, white glow) with rolling label */
+.button-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-size);
+  overflow: hidden;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-sm);
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  box-shadow: var(--shadow-glow);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    box-shadow var(--motion-fast) var(--ease-out),
+    transform var(--motion-instant) var(--ease-out),
+    opacity var(--motion-instant) var(--ease-out);
+}
+
+.button-primary--small {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--font-size-md);
+}
+
+.button-primary--block {
+  width: 100%;
+}
+
+.button-primary__label {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: var(--line-height-tight);
+}
+
+.button-primary__text {
+  display: block;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.button-primary__text--clone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+}
+
+.button-primary:hover .button-primary__text {
+  transform: translateY(-100%);
+}
+
+.button-primary:active {
+  transform: scale(var(--scale-pressed));
+}
+
+.button-primary:focus-visible {
+  outline-offset: var(--focus-ring-offset-raised);
+}
+
+.button-primary:disabled,
+.button-primary[aria-busy='true'] {
+  opacity: var(--opacity-disabled);
+  box-shadow: none;
+}
+
+.button-primary:disabled .button-primary__text {
+  transform: none;
+}
+
+/* Outline button (footer socials) */
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-size);
+  padding: var(--space-3xs) var(--space-xl);
+  border: var(--border-hairline) solid var(--color-text-primary);
+  border-radius: var(--radius-xs);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  transition:
+    background-color var(--motion-instant) var(--ease-out),
+    color var(--motion-instant) var(--ease-out);
+}
+
+.button-outline:hover {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+}
+
+.button-outline:active {
+  opacity: var(--opacity-pressed);
+}
+
+/* ---------- Menu panel ---------- */
+
+/* Reduced motion: the sound bars hold a still "on" shape: the state is still readable without movement. */
+@media (prefers-reduced-motion: reduce) {
+  .sound-toggle.is-on .sound-toggle__bars i {
+    animation: none;
+    height: var(--space-3xs);
+  }
+}
+
+/* ---------- Loader ---------- */
+body:has(.loader) {
+  overflow: hidden;
+}
+
+/* Loader styles live in loader.css. */
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 767px) {
+  .site-header__bar {
+    padding: var(--space-lg) var(--space-md) 0;
+  }
+
+  .scroll-progress {
+    top: var(--space-xs);
+    left: var(--space-md);
+    right: var(--space-md);
+  }
+
+  .site-header__actions {
+    gap: var(--space-xs);
+  }
+
+  .site-header__actions .button-primary--small {
+    display: none;
+  }
+
+  .site-logo img {
+    width: var(--size-logo-phone);
+  }
+
+}
+
+/* ---------- Brand mark (text wordmark) ---------- */
+.brand-mark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-display);
+  font-style: italic;
+  line-height: var(--line-height-display);
+  letter-spacing: var(--letter-spacing-display);
+  text-transform: uppercase;
+}
+
+.brand-mark__top {
+  font-size: var(--font-size-menu);
+  color: var(--color-text-primary);
+}
+
+.brand-mark__bottom {
+  margin-left: var(--space-lg);
+  font-size: var(--font-size-2xl);
+  color: var(--color-accent);
+  transition: color var(--motion-slow) var(--ease-out);
+}
+
+.site-logo .brand-mark {
+  width: var(--size-logo);
+}
+
+@media (max-width: 767px) {
+  .site-logo .brand-mark {
+    width: auto;
+  }
+
+  .site-logo .brand-mark__top {
+    font-size: var(--font-size-2xl);
+  }
+
+  .site-logo .brand-mark__bottom {
+    margin-left: var(--space-sm);
+    font-size: var(--font-size-md);
+  }
+
+  /* Icon-only on phones; the label stays available to assistive tech. */
+  .menu-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Chapter rail (home, wide screens): where you are, and a way to jump ---------- */
+.chapter-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .chapter-rail {
+    position: fixed;
+    left: var(--layout-frame-inset);
+    top: 50%;
+    z-index: var(--z-chrome);
+    display: block;
+    transform: translateY(-50%);
+  }
+
+  html[data-loading='true'] .chapter-rail {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Only the marks take clicks: the hidden chapter names used to widen the rail (to the longest, "Added Zamzam water")
+   and its invisible box sat over the chapter copy, swallowing clicks on its links ("View product"). The names now
+   float beside their mark and take no room. */
+.chapter-rail {
+  pointer-events: none;
+}
+
+.chapter-rail ol {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+  list-style: none;
+}
+
+.chapter-rail__mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: var(--space-2xl);
+  /* a full 40 px tap area per chapter (the marks stay small; the gap between them became the hit area) */
+  min-height: 2.5rem;
+  pointer-events: auto;
+  color: var(--color-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* each chapter is a short tick; the active one grows into a line */
+.chapter-rail__mark::before {
+  content: '';
+  width: var(--space-2xs);
+  height: var(--border-hairline);
+  background: currentColor;
+  transition: width var(--motion-slow) var(--ease-out), background-color var(--motion-fast) var(--ease-out);
+}
+
+.chapter-rail__num {
+  display: none;
+}
+
+.chapter-rail__label {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--space-lg) + var(--space-xs));
+  opacity: 0;
+  transform: translate(calc(-1 * var(--space-2xs)), -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+
+.chapter-rail__mark.is-active {
+  color: var(--color-text-primary);
+}
+
+.chapter-rail__mark.is-active::before {
+  width: var(--space-lg);
+  background: var(--color-accent);
+}
+
+/* names appear on hover / focus only (an always-on name sat over the first can of the ring) */
+.chapter-rail__mark:hover .chapter-rail__label,
+.chapter-rail__mark:focus-visible .chapter-rail__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.chapter-rail__mark:hover {
+  color: var(--color-text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-rail__mark::before,
+  .chapter-rail__label { transition: none; }
+}
+
+/* ?debug=1 performance readout (real-device checks) */
+.debug-hud {
+  position: fixed;
+  right: var(--space-sm);
+  bottom: var(--space-sm);
+  z-index: 9999;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: rgb(0 0 0 / 0.7);
+  color: #9cffb0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  pointer-events: none;
+}
+
+.debug-hud[data-slow='true'] {
+  color: #ffb09c;
+}
+
+/* Header Shop: the one always-visible way to buy (desktop; phones keep the bag and the menu). A filled white button with
+   a soft glow, like the reference's header call to action (it was an outlined pill). */
+.header-shop {
+  display: none;
+  align-items: center;
+  min-height: var(--control-size);
+  padding: 0 var(--space-md);
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-action-primary);
+  color: var(--color-action-primary-text);
+  box-shadow: var(--shadow-glow);
+  font-size: var(--font-size-md);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: background-color var(--motion-fast) var(--ease-out), color var(--motion-fast) var(--ease-out);
+}
+
+.header-shop:hover,
+.header-shop:focus-visible {
+  background: var(--color-accent);
+  color: var(--color-white);
+}
+
+@media (min-width: 1024px) {
+  .header-shop {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Rotate notice (App.tsx, home only) ---------- */
+/* A phone held sideways gives the home story about 375 px of height: the hero can cannot clear the header and the
+   title, and the chapters' copy covers the can. Rather than a broken stage, ask for the upright screen it is built
+   for. Touch screens only, so a short desktop window is never blocked. */
+.rotate-notice {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .rotate-notice {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-loader);
+    display: grid;
+    place-items: center;
+    padding: var(--space-xl);
+    background: var(--color-surface-base);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xl);
+    text-align: center;
+  }
+}

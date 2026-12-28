@@ -1,0 +1,26 @@
+/* ============================================================
+   PANELS — one surface language for everything that floats over the scene: the menu, the bag drawer, the storage
+   notice, shop cards and the checkout summary. Solid dark metal with a light catching the top edge. No backdrop blur:
+   blurring a live canvas costs a full repaint per frame. Loaded last: it only restyles the surface; each component
+   keeps its own layout rules.
+   ============================================================ */
+
+.drawer__panel,
+.cookie-notice {
+  border: var(--border-hairline) solid var(--glass-edge);
+  background: var(--glass-sheen), var(--glass-fill);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+/* The drawer runs edge to edge: only its leading edge catches the light. */
+.drawer__panel {
+  border-width: 0 0 0 var(--border-hairline);
+  box-shadow: var(--glass-highlight-side), var(--glass-shadow);
+}
+
+.drawer__panel {
+  animation-duration: var(--motion-glass);
+  animation-timing-function: var(--ease-glass);
+}
+
+/* ---------- Menu: where you are ---------- */
